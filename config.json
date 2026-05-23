@@ -1,0 +1,20 @@
+{
+    "server": "http://10.97.4.11",
+    "detect_ip": false,
+    "strict_bind": false,
+    "double_stack": false,
+    "retry_delay": 1000,
+    "retry_times": 3,
+    "n": 200,
+    "type": 1,
+    "acid": 1,
+    "os": "Windows 10",
+    "name": "Windows",
+    "users": [
+        {
+            "username": "your-student-id",
+            "password": "your-password",
+            "ip": "your-ip-address"
+        }
+    ]
+}

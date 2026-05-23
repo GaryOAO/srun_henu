@@ -1,0 +1,5 @@
+/target
+/bin
+/Packet.lib
+/config_test.json
+/.vscode
