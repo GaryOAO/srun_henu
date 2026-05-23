@@ -11,27 +11,24 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        target:
-          - x86_64-unknown-linux-musl
-          - aarch64-unknown-linux-musl
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install musl tools
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
 
       - name: Setup Rust
         run: |
           rustup default nightly
-          rustup target add ${{ matrix.target }}
+          rustup target add x86_64-unknown-linux-musl
 
       - name: Build
-        run: cargo build --release --target ${{ matrix.target }}
+        run: cargo build --release --target x86_64-unknown-linux-musl
         env:
           AUTH_SERVER_IP: "10.97.4.11"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: srun-${{ matrix.target }}
-          path: target/${{ matrix.target }}/release/srun
+          name: srun-x86_64
+          path: target/x86_64-unknown-linux-musl/release/srun
